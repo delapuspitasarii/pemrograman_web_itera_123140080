@@ -1,7 +1,10 @@
 from pyramid.view import notfound_view_config
 
 
-@notfound_view_config(renderer='library_api:templates/404.jinja2')
+@notfound_view_config(renderer='json')
 def notfound_view(request):
     request.response.status = 404
-    return {}
+    return {
+        'status': 'error',
+        'message': 'Resource not found',
+    }
