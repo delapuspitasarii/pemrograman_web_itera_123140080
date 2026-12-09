@@ -1,0 +1,10 @@
+from pyramid.view import view_config
+
+
+@view_config(route_name='home', renderer='json')
+def my_view(request):
+    return {
+        'status': 'ok',
+        'service': 'LibraryAPI',
+        'author': 'Dela Puspita Sari (123140080)',
+    }
