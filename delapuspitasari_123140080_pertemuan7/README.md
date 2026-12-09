@@ -19,6 +19,15 @@ RESTful API manajemen perpustakaan (Kategori & Buku) yang dibangun menggunakan f
 
 ---
 
+## Relasi Database (SQLAlchemy Models)
+
+Aplikasi ini menggunakan relasi **One-to-Many** antara dua entitas utama:
+
+- **`Category` (`categories`)**: Menyimpan data kategori buku (`id`, `name`, `description`, `created_at`, `updated_at`). Satu kategori dapat memiliki banyak buku melalui `relationship("Book", back_populates="category")`.
+- **`Book` (`books`)**: Menyimpan data koleksi buku (`id`, `title`, `author`, `isbn`, `stock`, `summary`, `category_id`, `is_active`, `created_at`, `updated_at`). Kolom `category_id` berperan sebagai `ForeignKey("categories.id")` yang terhubung ke model `Category` melalui `relationship("Category", back_populates="books")`.
+
+---
+
 ## Struktur Proyek
 
 ```text
